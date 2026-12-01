@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio · IA AutoSolución — Autotrónica Diego Acosta</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-elevated: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --primary: #0d47a1;
+      --primary-hover: #09357a;
+      --primary-soft: #e0edff;
+      --primary-text-on-soft: #0d47a1;
+      --accent: #0284c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --radius: 10px;
+      --radius-sm: 8px;
+      --sidebar-w: 256px;
+      --header-h: 64px;
+      --focus-ring: 0 0 0 3px rgba(13, 71, 161, 0.28);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-alt: #172338;
+      --surface-elevated: #19263d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-soft: #1e293b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text-on-soft: #93c5fd;
+      --accent: #38bdf8;
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--primary-text-on-soft); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+    .sidebar-brand {
+      height: var(--header-h);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .sidebar-brand-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .sidebar-brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 20px;
+    }
+    .nav-group-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 12px 10px 6px;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 0;
+      background: transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover { background: var(--surface-alt); }
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: var(--primary-text-on-soft);
+      font-weight: 600;
+    }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+    .nav-item.active .nav-badge {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .scale-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 35;
+    }
+
+    /* Main Column */
+    .main-col {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header (Single Row, 64px, No Wrap) */
+    .topbar {
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .hamburger-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .breadcrumbs strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 6px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+    }
+    .btn-ghost:hover { background: var(--surface-alt); }
+    .btn-danger-outline {
+      color: var(--danger);
+      border-color: rgba(185, 28, 28, 0.35);
+      background: transparent;
+    }
+    .btn-danger-outline:hover { background: var(--danger-soft); }
+    .btn-sm { height: 32px; padding: 0 10px; font-size: 0.8rem; }
+
+    /* Page Content */
+    .content {
+      padding: 22px 24px 40px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .page-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary-text-on-soft);
+      margin-bottom: 2px;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .page-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 20px;
+    }
+    .card + .card { margin-top: 18px; }
+
+    /* KPI Grids (Balanced 3-col and 4-col) */
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kpi-card:hover { border-color: var(--primary); }
+    .kpi-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.15);
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .kpi-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .kpi-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-text-on-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Compact Filter Bar (Fixes giant 132px input & double-chevron select) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 160px;
+    }
+    .field.grow { flex: 1 1 240px; }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .req-star {
+      color: var(--danger);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .input, .select-clean, .textarea {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      width: 100%;
+    }
+    .textarea {
+      height: auto;
+      min-height: 82px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+    /* Single-chevron custom select (fixes double-arrow bug F-02) */
+    .select-clean {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+    }
+    .input.is-error, .select-clean.is-error { border-color: var(--danger); }
+    .field-error {
+      font-size: 0.76rem;
+      color: var(--danger);
+      font-weight: 500;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+    .field-help {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Table & Pagination */
+    .table-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .table-wrap {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-alt); }
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .pagination-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Mobile Card List (replaces clipped table on <= 640px) */
+    .mobile-cards { display: none; gap: 10px; flex-direction: column; }
+    .m-card {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      background: var(--surface-alt);
+    }
+    .m-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .m-card-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      padding: 2px 0;
+      gap: 8px;
+    }
+    .m-card-row span:first-child { color: var(--text-muted); }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-info { background: var(--primary-soft); color: var(--primary-text-on-soft); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Stepper for /servicios (Fixes F-03 & F-11) */
+    .order-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      margin-bottom: 16px;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-pill.active .step-num {
+      background: rgba(255,255,255,0.22);
+      color: #ffffff;
+    }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .segmented button {
+      border: 0;
+      background: var(--surface);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .segmented button.selected {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Empty State (Guided, Differentiated) */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+    }
+    .empty-state h3 { margin: 8px 0 6px; font-size: 1.05rem; }
+    .empty-state p { margin: 0 auto 14px; max-width: 480px; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Login Preview Box (Fixes F-07 & F-20) */
+    .login-stage {
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      border-radius: var(--radius);
+      background: radial-gradient(circle at top, var(--primary-soft), var(--bg) 60%);
+      border: 1px solid var(--border-soft);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .login-card-head {
+      padding: 22px 24px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .login-card-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .alert-inline {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+    }
+
+    /* Sticky-header/footer Modal (Fixes F-04) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.05rem; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 0;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-weight: 700;
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .modal-body .full { grid-column: 1 / -1; }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* IHC Audit Drawer */
+    .audit-drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .audit-drawer.open { transform: translateX(0); }
+    .audit-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audit-item {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      font-size: 0.82rem;
+    }
+    .audit-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    /* Tooltip chip */
+    .tooltip-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Responsive */
+    .toast { position: fixed; right: 16px; bottom: 16px; z-index: 90; background: var(--success); color: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: var(--shadow-md); display: none; max-width: 90vw; font-size: 0.92rem; }
+    html[data-theme="dark"] .toast { color: #0b1220; }
+    .toast.show { display: block; }
+    .tech-details summary { cursor: pointer; font-weight: 600; color: var(--primary-text-on-soft); padding: 6px 0; }
+    .progress { height: 8px; border-radius: 999px; background: var(--border-soft); overflow: hidden; min-width: 90px; }
+    .progress > span { display: block; height: 100%; background: var(--primary); }
+    @media (max-width: 920px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-col { margin-left: 0; }
+      .hamburger-btn { display: inline-flex; }
+      .stepper { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: 0 10px; gap: 6px; }
+      .topbar-left { gap: 8px; }
+      .topbar-actions { gap: 6px; }
+      .breadcrumbs-prefix { display: none; }
+      .audit-btn-label { display: none; }
+      .theme-btn-label { display: none; }
+      .user-chip { padding: 3px; }
+      .user-name-wrap { display: none; }
+      .content { padding: 14px 12px 28px; }
+      .kpi-grid-3, .kpi-grid-4 { grid-template-columns: 1fr; }
+      .modal-body { grid-template-columns: 1fr; }
+      .user-role-text { display: none; }
+      .desktop-table-only { display: none; }
+      .mobile-cards { display: flex; }
+      .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+      <div class="sidebar-brand">
+        <!-- Transparent adaptive SVG Logo (Fixes F-07) -->
+        <svg width="36" height="32" viewBox="0 0 48 40" fill="none" aria-hidden="true">
+          <path d="M8 24C8 17 13 11 21 11H35L42 18V27H37" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="15" cy="28" r="4.5" stroke="#0284c7" stroke-width="2.5"/>
+          <circle cx="33" cy="28" r="4.5" stroke="#0284c7" stroke-width="2.5"/>
+          <path d="M18 17H28L31 20H18" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="sidebar-brand-title">AUTOTRÓNICA</span>
+          <span class="sidebar-brand-sub">Diego Acosta · v2.0 IHC</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Tablero</div>
+        <button class="nav-item active" data-view="inicio">
+          <span>Inicio</span>
+          <span class="nav-badge">36</span>
+        </button>
+
+        <div class="nav-group-label">Cuenta</div>
+        <button class="nav-item" data-view="mi-cuenta">
+          <span>Mi cuenta</span>
+        </button>
+
+        <div class="nav-group-label">Clientes y vehículos</div>
+        <button class="nav-item" data-view="clientes">
+          <span>Clientes</span>
+          <span class="nav-badge">36</span>
+        </button>
+        <button class="nav-item" data-view="vehiculos">
+          <span>Vehículos</span>
+          <span class="nav-badge">38</span>
+        </button>
+
+        <div class="nav-group-label">Citas</div>
+        <button class="nav-item" data-view="citas">
+          <span>Agenda</span>
+          <span class="nav-badge">2</span>
+        </button>
+
+        <div class="nav-group-label">Operación del taller</div>
+        <button class="nav-item" data-view="servicios">
+          <span>Órdenes de servicio</span>
+          <span class="nav-badge">7 etapas</span>
+        </button>
+        <button class="nav-item" data-view="seguimiento">
+          <span>Seguimiento de órdenes</span>
+        </button>
+        <button class="nav-item" data-view="ia">
+          <span>Evaluaciones de IA</span>
+        </button>
+
+        <div class="nav-group-label">Reportes e historial</div>
+        <button class="nav-item" data-view="reportes">
+          <span>Registro de pagos</span>
+        </button>
+        <button class="nav-item" data-view="historial">
+          <span>Historial completo</span>
+        </button>
+
+        <div class="nav-group-label">Acceso (Vista previa)</div>
+        <button class="nav-item" data-view="login-preview">
+          <span>Login rediseñado</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Escala interfaz</span>
+        <span class="scale-pill">100 %</span>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Single-Row Topbar (Fixes F-19 wrapping & accent) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger-btn" id="openMenuBtn" aria-label="Abrir menú de navegación">☰</button>
+          <nav class="breadcrumbs" aria-label="Ruta actual">
+            <span class="breadcrumbs-prefix">Autotrónica Diego Acosta</span>
+            <span class="breadcrumbs-prefix" aria-hidden="true">/</span>
+            <strong id="breadcrumbCurrent">Inicio</strong>
+          </nav>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-sm" id="toggleAuditBtn" title="Ver lista de hallazgos IHC resueltos">
+            <span class="audit-btn-label">Mejoras</span> IHC <span class="badge badge-info">20</span>
+          </button>
+          <button class="btn btn-sm" id="themeToggleBtn" aria-label="Cambiar tema claro u oscuro">
+            <span id="themeIcon">🌙</span><span class="theme-btn-label" id="themeLabel">Modo oscuro</span>
+          </button>
+          <div class="user-chip" title="Carlos Mena · Mecánico">
+            <span class="user-avatar">CM</span>
+            <span class="user-name-wrap">Carlos Mena <span class="user-role-text">· Mecánico</span></span>
+          </div>
+          <button class="btn btn-sm btn-danger-outline" id="logoutBtn">
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VIEW 1: INICIO (Fixes F-02, F-05, F-06, F-10, F-13, F-14) -->
+        <section class="view active" id="view-inicio">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Tablero operativo</div>
+              <h1 class="page-title">Inicio</h1>
+              <p class="page-subtitle">Resumen en tiempo real del taller al 100 % de escala legible.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid-3" role="tablist" aria-label="Indicadores principales">
+            <button class="kpi-card active" data-kpi="clientes">
+              <div>
+                <div class="kpi-label">Clientes registrados</div>
+                <div class="kpi-value">36</div>
+                <div class="kpi-hint">Directorio activo del taller</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">👥</div>
+            </button>
+            <button class="kpi-card" data-kpi="citas">
+              <div>
+                <div class="kpi-label">Citas para hoy</div>
+                <div class="kpi-value">2</div>
+                <div class="kpi-hint">2 pendientes de recepción</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">📅</div>
+            </button>
+            <button class="kpi-card" data-kpi="ordenes">
+              <div>
+                <div class="kpi-label">Órdenes activas</div>
+                <div class="kpi-value">1</div>
+                <div class="kpi-hint">En etapa de diagnóstico</div>
+              </div>
+              <div class="kpi-icon" aria-hidden="true">🔧</div>
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="page-header" style="margin-bottom: 12px;">
+              <div>
+                <div class="page-eyebrow">Detalle</div>
+                <h2 id="kpiDetailTitle" style="margin:0; font-size:1.15rem;">Clientes registrados</h2>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="field grow">
+                <label for="dashSearch">Búsqueda rápida</label>
+                <input id="dashSearch" class="input" type="search" placeholder="Cédula/RUC, cliente, celular o dirección..." />
+              </div>
+              <div class="field" id="dashDateFromWrap" style="display:none;">
+                <label for="dashDateFrom">Desde</label>
+                <input id="dashDateFrom" class="input" type="date" />
+              </div>
+              <div class="field" id="dashStatusWrap" style="display:none;">
+                <label for="dashStatus">Estado</label>
+                <select id="dashStatus" class="select-clean">
+                  <option value="">Todos los estados</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En proceso">En proceso</option>
+                  <option value="Finalizado">Finalizado</option>
+                </select>
+              </div>
+              <button class="btn" id="dashClearBtn" type="button">
+                🧹 Limpiar filtros
+              </button>
+            </div>
+
+            <div class="table-meta">
+              <span id="dashCountLabel">Mostrando 1–5 de 36 registros</span>
+              <span>Vista adaptativa en móvil sin recorte horizontal</span>
+            </div>
+
+            <div class="table-wrap desktop-table-only">
+              <table>
+                <thead id="dashTableHead"></thead>
+                <tbody id="dashTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="mobile-cards" id="dashMobileCards"></div>
+
+            <div class="pagination">
+              <span id="dashPageInfo">Página 1 de 8</span>
+              <div class="pagination-btns">
+                <button class="btn btn-sm" id="dashPrevPage" type="button">Anterior</button>
+                <button class="btn btn-sm" id="dashNextPage" type="button">Siguiente</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CLIENTES (Fixes F-01, F-04, F-06, F-09, F-13) -->
+        <section class="view" id="view-clientes">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Clientes y vehículos</div>
+              <h1 class="page-title">Clientes</h1>
+              <p class="page-subtitle">Barra de herramientas compacta (botón proporcionado y buscador de 40 px).</p>
+            </div>
+            <button class="btn btn-primary" id="openAddClientBtn" type="button">+ Agregar cliente</button>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar">
+              <div class="field grow">
+                <label for="clientsSearch">Cédula o RUC, o nombre</label>
+                <input id="clientsSearch" class="input" type="search" placeholder="Buscar por cédula, RUC o nombre..." />
+              </div>
+              <button class="btn" id="clientsClearBtn" type="button">🧹 Limpiar filtros</button>
+            </div>
+
+            <div class="table-meta">
+              <span id="clientsCountLabel">Mostrando 6 de 36 clientes</span>
+            </div>
+
+            <div class="table-wrap desktop-table-only">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Cédula o RUC</th>
+                    <th>Nombre</th>
+                    <th>Celular</th>
+                    <th>Correo</th>
+                    <th>Dirección</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards" id="clientsMobileCards"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: VEHÍCULOS (Fixes F-01, F-02, F-13, F-18) -->
+        <section class="view" id="view-vehiculos">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Clientes y vehículos</div>
+              <h1 class="page-title">Vehículos</h1>
+              <p class="page-subtitle">Columnas prioritarias visibles sin scroll forzado y selector único.</p>
+            </div>
+            <button class="btn btn-primary" id="openAddVehicleBtn" type="button">+ Agregar vehículo</button>
+          </div>
+
+          <div class="card">
+            <div class="filter-bar">
+              <div class="field grow">
+                <label for="vehSearch">Placa o propietario</label>
+                <input id="vehSearch" class="input" type="search" placeholder="Ej. ABC-1001 o Ana Torres..." />
+              </div>
+              <div class="field">
+                <label for="vehTypeFilter">Tipo de vehículo</label>
+                <select id="vehTypeFilter" class="select-clean">
+                  <option value="">Todos</option>
+                  <option value="Camioneta">Camioneta</option>
+                  <option value="SUV">SUV</option>
+                  <option value="Sedán">Sedán</option>
+                  <option value="Coupé">Coupé</option>
+                </select>
+              </div>
+              <button class="btn" id="toggleTechColsBtn" type="button">Ver columnas técnicas</button>
+              <button class="btn" id="vehClearBtn" type="button">🧹 Limpiar filtros</button>
+            </div>
+
+            <div class="table-meta">
+              <span id="vehCountLabel">Mostrando 4 de 38 vehículos</span>
+              <span>Lista sin duplicado ortográfico ("Coupé" unificado)</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Placa</th>
+                    <th>Cliente</th>
+                    <th>Vehículo</th>
+                    <th>Año / Color</th>
+                    <th>Tipo</th>
+                    <th class="tech-col" style="display:none;">Motor</th>
+                    <th class="tech-col" style="display:none;">Combustible</th>
+                    <th class="tech-col" style="display:none;">Transmisión</th>
+                    <th>Seguro / Uso</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="vehTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: ÓRDENES DE SERVICIO (Fixes F-03, F-11, F-19) -->
+        <section class="view" id="view-servicios">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Órdenes de servicio</div>
+              <h1 class="page-title">Flujo de atención en taller</h1>
+              <p class="page-subtitle">Stepper progresivo único de 7 etapas y estado vacío con orientación directa.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Simular estado de orden">
+              <button type="button" id="simEmptyOrderBtn" class="selected">Sin orden asignada</button>
+              <button type="button" id="simActiveOrderBtn">Orden activa OT-2026-041</button>
+            </div>
+          </div>
+
+          <div id="serviceEmptyState" class="empty-state">
+            <div style="font-size: 2rem;">📋</div>
+            <h3>No tienes una orden de servicio seleccionada</h3>
+            <p>
+              Para iniciar la recepción de un vehículo, selecciona una cita programada en Agenda o crea una nueva cita para el cliente.
+            </p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="activateSampleOrderBtn" type="button">Cargar orden de ejemplo (OT-2026-041)</button>
+              <button class="btn" data-jump="citas" type="button">Ir a Agenda</button>
+            </div>
+          </div>
+
+          <div id="serviceActiveFlow" style="display:none;">
+            <div class="order-banner">
+              <div>
+                <div class="page-eyebrow">Orden activa</div>
+                <strong>OT-2026-041 · Chevrolet D-Max CRDi (ABC-1001)</strong>
+                <div class="field-help">Cliente: Ana Torres · Mecánico responsable: Carlos Mena</div>
+              </div>
+              <span class="badge badge-info" id="stepProgressBadge">Etapa 1 de 7 · Recepción</span>
+            </div>
+
+            <div class="stepper" id="serviceStepper" role="tablist" aria-label="Etapas de servicio"></div>
+
+            <div class="card">
+              <h2 id="serviceStepHeading" style="margin-top:0; font-size:1.1rem;">1. Recepción del vehículo</h2>
+              <div class="filter-bar">
+                <div class="field">
+                  <label>¿Presenta golpes o rayones exteriores?</label>
+                  <div class="segmented" role="group">
+                    <button type="button" class="yn-btn selected">Sí</button>
+                    <button type="button" class="yn-btn">No</button>
+                  </div>
+                </div>
+                <div class="field grow">
+                  <label for="stepNotes">Observaciones de la etapa</label>
+                  <input id="stepNotes" class="input" type="text" value="Rayón leve en guardafango delantero derecho; nivel de combustible 3/4." />
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; gap:10px; margin-top:14px;">
+                <button class="btn" id="prevStepBtn" type="button">← Anterior</button>
+                <button class="btn btn-primary" id="nextStepBtn" type="button">Guardar y continuar →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: AGENDA / CITAS (Fixes F-01, F-09, F-10, F-18, F-19) -->
+        <section class="view" id="view-citas">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Citas</div>
+              <h1 class="page-title">Agenda</h1>
+              <p class="page-subtitle">Citas programadas con fecha en calendario y botón de alta proporcionado.</p>
+            </div>
+            <button class="btn btn-primary" id="openAddApptBtn" type="button">+ Agendar cita</button>
+          </div>
+          <div class="card">
+            <div class="filter-bar">
+              <div class="field grow">
+                <label for="apptSearch">Cliente o placa</label>
+                <input id="apptSearch" class="input" type="search" placeholder="Ej. Ana Torres o ABC-1001..." />
+              </div>
+              <div class="field">
+                <label for="apptDate">Fecha</label>
+                <input id="apptDate" class="input" type="date" />
+              </div>
+              <div class="field">
+                <label for="apptStatus">Estado</label>
+                <select id="apptStatus" class="select-clean">
+                  <option value="">Todos los estados</option>
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En proceso">En proceso</option>
+                </select>
+              </div>
+              <button class="btn" id="apptClearBtn" type="button">🧹 Limpiar filtros</button>
+            </div>
+            <div class="table-meta"><span id="apptCountLabel">Mostrando 2 de 2 citas</span></div>
+            <div class="table-wrap desktop-table-only">
+              <table>
+                <thead><tr><th>Cliente</th><th>Vehículo</th><th>Fecha y hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody id="apptTableBody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards" id="apptMobileCards"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: SEGUIMIENTO (Fixes F-01, F-02, F-19) -->
+        <section class="view" id="view-seguimiento">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Órdenes de servicio</div>
+              <h1 class="page-title">Seguimiento de órdenes</h1>
+              <p class="page-subtitle">Estado de cada orden por fase, con filtros alineados y textos con tilde.</p>
+            </div>
+            <button class="btn" type="button" id="trackRefreshBtn">↻ Actualizar</button>
+          </div>
+          <div class="card">
+            <div class="filter-bar">
+              <div class="field grow">
+                <label for="trackSearch">Orden, cliente o placa</label>
+                <input id="trackSearch" class="input" type="search" placeholder="Ej. OT-2026-041" />
+              </div>
+              <div class="field">
+                <label for="trackPhase">Fase</label>
+                <select id="trackPhase" class="select-clean">
+                  <option value="">Todas las fases</option>
+                  <option>Recepción</option><option>Diagnóstico</option><option>Reparación</option><option>Entrega</option>
+                </select>
+              </div>
+              <button class="btn" id="trackClearBtn" type="button">🧹 Limpiar filtros</button>
+            </div>
+            <div class="table-meta"><span id="trackCountLabel">Mostrando 1 de 1 orden</span><span id="trackUpdated">Actualizado hace un momento</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Orden</th><th>Cliente</th><th>Vehículo</th><th>Fase</th><th>Progreso</th></tr></thead>
+                <tbody id="trackTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: EVALUACIONES DE IA (Fixes F-15, F-16, F-20) -->
+        <section class="view" id="view-ia">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">AutoSolución</div>
+              <h1 class="page-title">Evaluaciones de IA</h1>
+              <p class="page-subtitle">Elimina la barra numérica ambigua y diferencia estados vacíos reales de filtros.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <div class="page-eyebrow">Historial de diagnósticos</div>
+                <h2 style="margin:0; font-size:1.1rem;">Evaluaciones asistidas por Gemini</h2>
+              </div>
+              <span class="badge badge-info">0 registros aún</span>
+            </div>
+
+            <div class="filter-bar">
+              <div class="field grow">
+                <label for="iaSearch">Buscar diagnóstico o código DTC <button class="tooltip-btn" type="button" title="Códigos de falla OBD-II como P0300 o P0420">?</button></label>
+                <input id="iaSearch" class="input" type="search" placeholder="Orden, placa, problema o código DTC..." />
+              </div>
+              <div class="field">
+                <label for="iaModel">Modelo Gemini <button class="tooltip-btn" type="button" title="Versión del modelo de IA utilizado para sugerir el diagnóstico">?</button></label>
+                <select id="iaModel" class="select-clean">
+                  <option value="">Todos los modelos</option>
+                  <option value="gemini-2.5">Gemini 2.5</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="empty-state">
+              <h3>Aún no existen diagnósticos de IA registrados</h3>
+              <p>Cuando ejecutes un análisis desde la etapa de Diagnóstico en una orden activa, aparecerá aquí con su código DTC y solución sugerida.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <div class="page-eyebrow">Cierre sin conclusión</div>
+                <h2 style="margin:0; font-size:1.1rem;">Diagnósticos no concluidos</h2>
+              </div>
+              <span class="badge badge-warning">0 cierres sin conclusión</span>
+            </div>
+            <p class="field-help" style="margin:0;">La insignia etiquetada reemplaza a la barra gris anómala con un "0" sin contexto.</p>
+          </div>
+        </section>
+
+        <!-- VIEW: REGISTRO DE PAGOS (Fixes F-02, F-10, F-12) -->
+        <section class="view" id="view-reportes">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Reportes e historial</div>
+              <h1 class="page-title">Registro de pagos</h1>
+              <p class="page-subtitle">El supertítulo coincide con el menú y el periodo se elige con calendario.</p>
+            </div>
+          </div>
+          <div class="kpi-grid-4">
+            <div class="kpi-card"><div><div class="kpi-label">Efectivo</div><div class="kpi-value" id="payCash">$85,00</div><div class="kpi-hint">En el periodo elegido</div></div><div class="kpi-icon">💵</div></div>
+            <div class="kpi-card"><div><div class="kpi-label">Transferencia</div><div class="kpi-value" id="payTransfer">$120,50</div><div class="kpi-hint">En el periodo elegido</div></div><div class="kpi-icon">🏦</div></div>
+            <div class="kpi-card"><div><div class="kpi-label">Total recaudado</div><div class="kpi-value" id="payTotal">$205,50</div><div class="kpi-hint">Efectivo + transferencia</div></div><div class="kpi-icon">📈</div></div>
+            <div class="kpi-card"><div><div class="kpi-label">Pagos registrados</div><div class="kpi-value" id="payCount">3</div><div class="kpi-hint">Órdenes cobradas</div></div><div class="kpi-icon">🧾</div></div>
+          </div>
+          <div class="card">
+            <div class="filter-bar">
+              <div class="field">
+                <label for="payFrom">Desde</label>
+                <input id="payFrom" class="input" type="date" value="2026-11-01" />
+              </div>
+              <div class="field">
+                <label for="payTo">Hasta</label>
+                <input id="payTo" class="input" type="date" value="2026-11-30" />
+              </div>
+              <div class="field">
+                <label for="payMethod">Forma de pago</label>
+                <select id="payMethod" class="select-clean">
+                  <option value="">Todas</option><option>Efectivo</option><option>Transferencia</option>
+                </select>
+              </div>
+              <button class="btn" id="payClearBtn" type="button">🧹 Limpiar filtros</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Fecha</th><th>Orden</th><th>Cliente</th><th>Forma de pago</th><th>Valor</th></tr></thead>
+                <tbody id="payTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: HISTORIAL COMPLETO (Fixes F-17) -->
+        <section class="view" id="view-historial">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Reportes e historial</div>
+              <h1 class="page-title">Historial completo</h1>
+              <p class="page-subtitle">KPIs en 4 columnas compactas con aclaración de alcance respecto al directorio.</p>
+            </div>
+            <button class="btn" type="button">↻ Actualizar</button>
+          </div>
+
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Órdenes cerradas</div>
+                <div class="kpi-value">0</div>
+                <div class="kpi-hint">Expedientes finalizados</div>
+              </div>
+              <div class="kpi-icon">📁</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Clientes con historial</div>
+                <div class="kpi-value">0</div>
+                <div class="kpi-hint">De 36 clientes registrados</div>
+              </div>
+              <div class="kpi-icon">👤</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Vehículos atendidos</div>
+                <div class="kpi-value">0</div>
+                <div class="kpi-hint">De 38 vehículos registrados</div>
+              </div>
+              <div class="kpi-icon">🚗</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Evidencias fotográficas</div>
+                <div class="kpi-value">0</div>
+                <div class="kpi-hint">En expedientes cerrados</div>
+              </div>
+              <div class="kpi-icon">📷</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: MI CUENTA (Fixes F-12) -->
+        <section class="view" id="view-mi-cuenta">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Cuenta personal</div>
+              <h1 class="page-title">Mi cuenta</h1>
+              <p class="page-subtitle">Nomenclatura coherente para el rol Mecánico (antes rotulado como "Usuarios").</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="modal-body" style="padding:0;">
+              <div class="field">
+                <label>Cédula o RUC (bloqueado)</label>
+                <input class="input" value="1700000010" disabled />
+                <span class="field-help">Dato gestionado por administración.</span>
+              </div>
+              <div class="field">
+                <label>Rol asignado (solo lectura)</label>
+                <input class="input" value="Mecánico" disabled />
+                <span class="field-help">Permisos de taller y órdenes asignadas.</span>
+              </div>
+              <div class="field">
+                <label for="accName">Nombre completo <span class="req-star">*</span></label>
+                <input id="accName" class="input" value="Carlos Mena" />
+              </div>
+              <div class="field">
+                <label for="accPhone">Celular <span class="req-star">*</span></label>
+                <input id="accPhone" class="input" value="0990000010" />
+              </div>
+              <div class="field full">
+                <label for="accPass">Nueva contraseña (opcional)</label>
+                <input id="accPass" class="input" type="password" placeholder="Déjalo vacío para conservar tu contraseña actual" />
+              </div>
+            </div>
+            <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary" type="button" onclick="showToast('Cambios de tu cuenta guardados')">Guardar cambios</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: LOGIN PREVIEW (Fixes F-07, F-09, F-20) -->
+        <section class="view" id="view-login-preview">
+          <div class="page-header">
+            <div>
+              <div class="page-eyebrow">Autenticación</div>
+              <h1 class="page-title">Login rediseñado (Claro / Oscuro)</h1>
+              <p class="page-subtitle">Logo SVG sin recuadro blanco, contraste WCAG AA y recuperación de contraseña.</p>
+            </div>
+            <button class="btn" type="button" id="toggleLoginThemeQuick">Alternar Claro / Oscuro aquí</button>
+          </div>
+
+          <div class="login-stage">
+            <div class="login-card">
+              <div class="login-card-head">
+                <svg width="210" height="44" viewBox="0 0 260 54" fill="none" aria-label="Autotrónica Diego Acosta">
+                  <path d="M12 34C12 24 19 15 31 15H50L60 25V37H53" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="22" cy="38" r="6" stroke="#38bdf8" stroke-width="3"/>
+                  <circle cx="46" cy="38" r="6" stroke="#38bdf8" stroke-width="3"/>
+                  <text x="72" y="25" fill="#0284c7" font-size="13" font-weight="800" font-family="system-ui, sans-serif">AUTOTRÓNICA</text>
+                  <text x="72" y="42" fill="currentColor" font-size="18" font-weight="800" font-family="system-ui, sans-serif">DIEGO ACOSTA</text>
+                </svg>
+                <div class="field-help" style="margin-top:4px;">Sistema del taller · IA AutoSolución</div>
+              </div>
+              <form class="login-card-body" onsubmit="event.preventDefault();">
+                <h2 style="margin:0; font-size:1.15rem;">Iniciar sesión</h2>
+                <div class="field">
+                  <label for="loginEmailPrev">Correo electrónico <span class="req-star">*</span></label>
+                  <input id="loginEmailPrev" class="input" type="email" placeholder="correo@ejemplo.com" required />
+                </div>
+                <div class="field">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <label for="loginPassPrev">Contraseña <span class="req-star">*</span></label>
+                    <a href="#recuperar" style="font-size:0.78rem;" onclick="event.preventDefault(); showToast('Te enviamos un enlace de recuperación a tu correo registrado');">¿Olvidaste tu contraseña?</a>
+                  </div>
+                  <input id="loginPassPrev" class="input" type="password" placeholder="Tu contraseña" required />
+                </div>
+                <div class="alert-inline">
+                  <span>ℹ️</span>
+                  <span>Control de sesión única: si cerraste la pestaña sin pulsar Salir, podrás reingresar en menos de 60 segundos.</span>
+                </div>
+                <button class="btn btn-primary" type="submit" style="width:100%;">Iniciar sesión</button>
+                <button class="btn" type="button" style="width:100%;">⬇ Instalar aplicación (PWA)</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Sticky-header/footer Modal: Agregar Cliente (Fixes F-04, F-09) -->
+  <div class="modal-backdrop" id="clientModal" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="clientModalTitle">Agregar cliente</h2>
+        <button class="modal-close" type="button" data-close-modal="clientModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="clientForm" novalidate style="display:flex; flex-direction:column; min-height:0;">
+        <div class="modal-body">
+          <div class="field">
+            <label for="cliId">Cédula o RUC <span class="req-star">*</span></label>
+            <input id="cliId" class="input" type="text" placeholder="Ej. 1700000001" />
+            <span class="field-error" id="cliIdErr">La cédula o RUC es obligatoria (10 o 13 dígitos).</span>
+          </div>
+          <div class="field">
+            <label for="cliName">Nombre completo <span class="req-star">*</span></label>
+            <input id="cliName" class="input" type="text" placeholder="Ej. Ana Torres" />
+            <span class="field-error" id="cliNameErr">El nombre del cliente es obligatorio.</span>
+          </div>
+          <div class="field">
+            <label for="cliPhone">Celular</label>
+            <input id="cliPhone" class="input" type="tel" placeholder="Ej. 0990000001" />
+          </div>
+          <div class="field">
+            <label for="cliEmail">Correo electrónico</label>
+            <input id="cliEmail" class="input" type="email" placeholder="cliente@ejemplo.com" />
+          </div>
+          <div class="field full">
+            <label for="cliAddress">Dirección</label>
+            <input id="cliAddress" class="input" type="text" placeholder="Cantón / sector / referencia" />
+            <span class="field-help">Los campos marcados con <span class="req-star">*</span> son obligatorios.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" type="button" data-close-modal="clientModal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar vehículo agrupado en secciones (Fixes F-04, F-09, F-18, F-20) -->
+  <div class="modal-backdrop" id="vehicleModal" role="dialog" aria-modal="true" aria-labelledby="vehicleModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="vehicleModalTitle">Agregar vehículo</h2>
+        <button class="modal-close" type="button" data-close-modal="vehicleModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="vehicleForm" novalidate style="display:flex; flex-direction:column; min-height:0;">
+        <div class="modal-body">
+          <div class="field full"><span class="field-help">Paso 1 de 2 · Identificación. Los campos con <span class="req-star">*</span> son obligatorios.</span></div>
+          <div class="field">
+            <label for="vehPlate">Placa <span class="req-star">*</span></label>
+            <input id="vehPlate" class="input" type="text" placeholder="Ej. ABC-1005" />
+            <span class="field-error" id="vehPlateErr">Ingresa la placa con el formato ABC-1234.</span>
+          </div>
+          <div class="field">
+            <label for="vehOwner">Cédula o RUC del cliente <span class="req-star">*</span></label>
+            <input id="vehOwner" class="input" type="text" placeholder="Ej. 1700000011" />
+            <span class="field-help" id="vehOwnerHelp">El nombre del cliente se completa al escribir la cédula.</span>
+            <span class="field-error" id="vehOwnerErr">Ingresa una cédula o RUC registrada.</span>
+          </div>
+          <div class="field">
+            <label for="vehBrand">Marca <span class="req-star">*</span></label>
+            <input id="vehBrand" class="input" type="text" placeholder="Ej. Toyota" />
+            <span class="field-error" id="vehBrandErr">La marca es obligatoria.</span>
+          </div>
+          <div class="field">
+            <label for="vehModel">Modelo <span class="req-star">*</span></label>
+            <input id="vehModel" class="input" type="text" placeholder="Ej. Hilux" />
+            <span class="field-error" id="vehModelErr">El modelo es obligatorio.</span>
+          </div>
+          <div class="field">
+            <label for="vehType">Tipo de vehículo <span class="req-star">*</span></label>
+            <select id="vehType" class="select-clean">
+              <option value="">Selecciona…</option><option>Camioneta</option><option>SUV</option><option>Sedán</option><option>Coupé</option><option>Hatchback</option>
+            </select>
+            <span class="field-error" id="vehTypeErr">Elige el tipo de vehículo.</span>
+          </div>
+          <div class="field">
+            <label for="vehYear">Año</label>
+            <input id="vehYear" class="input" type="number" min="1980" max="2027" placeholder="Ej. 2021" />
+          </div>
+          <details class="field full tech-details">
+            <summary>Paso 2 de 2 · Datos técnicos (opcionales)</summary>
+            <div class="modal-body" style="padding:10px 0 0;">
+              <div class="field"><label for="vehEngine">Motor <button class="tooltip-btn" type="button" title="Cilindraje o código del motor, p. ej. 2.0 L o 2.4 TDI">?</button></label><input id="vehEngine" class="input" placeholder="Ej. 2.0 L" /></div>
+              <div class="field"><label for="vehFuel">Combustible</label><select id="vehFuel" class="select-clean"><option value="">Selecciona…</option><option>Gasolina</option><option>Diésel</option><option>Híbrido</option></select></div>
+              <div class="field"><label for="vehTrans">Transmisión</label><select id="vehTrans" class="select-clean"><option value="">Selecciona…</option><option>Manual</option><option>Automática</option><option>CVT</option></select></div>
+              <div class="field"><label for="vehUse">Seguro / uso <button class="tooltip-btn" type="button" title="Asegurado: la reparación la cubre una aseguradora. Particular: la paga el cliente.">?</button></label><select id="vehUse" class="select-clean"><option value="">Selecciona…</option><option>Asegurado</option><option>Particular</option></select></div>
+            </div>
+          </details>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" type="button" data-close-modal="vehicleModal">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar vehículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Agendar cita con carga visible (Fixes F-09, F-10, F-18) -->
+  <div class="modal-backdrop" id="apptModal" role="dialog" aria-modal="true" aria-labelledby="apptModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="apptModalTitle">Agendar cita</h2>
+        <button class="modal-close" type="button" data-close-modal="apptModal" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="apptForm" novalidate style="display:flex; flex-direction:column; min-height:0;">
+        <div class="modal-body">
+          <div class="field full" id="apptLoading" role="status" aria-live="polite"><span class="badge badge-info">⏳ Cargando clientes y vehículos…</span></div>
+          <div class="field">
+            <label for="apptClient">Cliente (cédula o RUC) <span class="req-star">*</span></label>
+            <select id="apptClient" class="select-clean"><option value="">Primero elige un cliente…</option></select>
+            <span class="field-error" id="apptClientErr">Elige el cliente.</span>
+          </div>
+          <div class="field">
+            <label for="apptVehicle">Vehículo del cliente <span class="req-star">*</span></label>
+            <select id="apptVehicle" class="select-clean"><option value="">Primero selecciona la cédula o RUC</option></select>
+            <span class="field-error" id="apptVehicleErr">Selecciona un vehículo registrado a nombre de ese cliente.</span>
+          </div>
+          <div class="field">
+            <label for="apptDay">Fecha <span class="req-star">*</span></label>
+            <input id="apptDay" class="input" type="date" />
+            <span class="field-error" id="apptDayErr">Elige la fecha de la cita.</span>
+          </div>
+          <div class="field">
+            <label for="apptTime">Hora <span class="req-star">*</span></label>
+            <input id="apptTime" class="input" type="time" min="08:00" max="18:00" />
+            <span class="field-error" id="apptTimeErr">Elige una hora entre 08:00 y 18:00.</span>
+          </div>
+          <div class="field full">
+            <label for="apptReason">Motivo</label>
+            <input id="apptReason" class="input" type="text" placeholder="Ej. Mantenimiento de 10 000 km" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" type="button" data-close-modal="apptModal">Cancelar</button>
+          <button class="btn btn-primary" type="submit" id="apptSaveBtn">Guardar cita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confirmation Modal for Logout (Fixes F-08) -->
+  <div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="modal-dialog" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="logoutTitle">Confirmar cierre de sesión</h2>
+        <button class="modal-close" type="button" data-close-modal="logoutModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" style="grid-template-columns:1fr;">
+        <p style="margin:0; font-size:0.92rem;">
+          ¿Deseas cerrar tu sesión actual como <strong>Carlos Mena (Mecánico)</strong>? Si tienes cambios sin guardar en una orden de servicio, se perderán.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" type="button" data-close-modal="logoutModal">Seguir trabajando</button>
+        <button class="btn btn-primary" type="button" id="confirmLogoutAction">Sí, cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IHC Improvements Drawer -->
+  <aside class="audit-drawer" id="auditDrawer" aria-label="Hallazgos IHC resueltos">
+    <div class="modal-header">
+      <h2>20 Hallazgos IHC Resueltos</h2>
+      <button class="modal-close" type="button" id="closeAuditBtn" aria-label="Cerrar panel">✕</button>
+    </div>
+    <div class="audit-list" id="auditList"></div>
+  </aside>
+
+  <script>
+    // Datos ficticios de demostración (no corresponden a clientes reales)
+    const CLIENTS = [
+      { id: "1700000011", name: "Ana Torres", phone: "0990000011", email: "ana.torres@ejemplo.com", address: "Ambato" },
+      { id: "1700000012001", name: "Luis Pérez", phone: "0990000012", email: "luis.perez@ejemplo.com", address: "Quero" },
+      { id: "1700000013", name: "María Villacís", phone: "0990000013", email: "maria.villacis@ejemplo.com", address: "Salcedo" },
+      { id: "1700000014", name: "Jorge Andrade", phone: "0990000014", email: "jorge.andrade@ejemplo.com", address: "Ambato" },
+      { id: "1700000015", name: "Carla Núñez", phone: "0990000015", email: "carla.nunez@ejemplo.com", address: "Cevallos" },
+      { id: "1700000016", name: "Diego Salazar", phone: "0990000016", email: "diego.salazar@ejemplo.com", address: "Pelileo" }
+    ];
+
+    const APPOINTMENTS = [
+      { client: "Ana Torres", vehicle: "Chevrolet D-Max (ABC-1001)", datetime: "30/11/2026 09:30", status: "En proceso" },
+      { client: "María Villacís", vehicle: "Toyota Hilux (ABC-1002)", datetime: "30/11/2026 14:00", status: "Pendiente" }
+    ];
+
+    const ORDERS = [
+      { order: "OT-2026-041", client: "Ana Torres", vehicle: "Chevrolet D-Max (ABC-1001)", datetime: "30/11/2026 09:35", status: "En proceso" }
+    ];
+
+    const VEHICLES = [
+      { plate: "ABC-1001", owner: "Ana Torres", model: "Chevrolet D-Max", year: "2019 · Blanco", type: "Camioneta", engine: "3.0 L", fuel: "Gasolina", trans: "Manual", plan: "Asegurado" },
+      { plate: "ABC-1002", owner: "María Villacís", model: "Toyota Hilux", year: "2021 · Gris", type: "Camioneta", engine: "2.4 TDI", fuel: "Diésel", trans: "Manual", plan: "Particular" },
+      { plate: "ABC-1003", owner: "Luis Pérez", model: "Kia Sportage", year: "2020 · Negro", type: "SUV", engine: "2.0 L", fuel: "Gasolina", trans: "Automática", plan: "Asegurado" },
+      { plate: "ABC-1004", owner: "Jorge Andrade", model: "Toyota Corolla", year: "2018 · Plata", type: "Sedán", engine: "1.8 L", fuel: "Gasolina", trans: "CVT", plan: "Particular" }
+    ];
+
+    const FINDINGS = [
+      { id: "F-01", sev: "Crítico (4)", title: "Botón Agregar al 100 % y buscador de 132.7 px", view: "clientes", fix: "Botón primario compacto en cabecera y campo de búsqueda de 40 px." },
+      { id: "F-02", sev: "Mayor (3)", title: "Doble flecha superpuesta en todos los selectores", view: "vehiculos", fix: "appearance: none + un único icono chevron SVG." },
+      { id: "F-03", sev: "Mayor (3)", title: "Estado vacío sin guía en /servicios", view: "servicios", fix: "Mensaje explicativo con botones de acción directa." },
+      { id: "F-04", sev: "Mayor (3)", title: "Modales largos ocultan Guardar/Cancelar", view: "clientes", fix: "Modal con cabecera/pie sticky y scroll interno." },
+      { id: "F-05", sev: "Menor (2)", title: "Grilla 2-col para 3 KPIs deja tarjeta huérfana", view: "inicio", fix: "Grilla simétrica de 3 columnas en desktop." },
+      { id: "F-06", sev: "Mayor (3)", title: "Limpiar filtros solo con icono y aislado", view: "inicio", fix: "Botón alineado con icono + etiqueta visible." },
+      { id: "F-07", sev: "Mayor (3)", title: "Logo JPG blanco y bajo contraste en modo oscuro", view: "login-preview", fix: "Logo SVG transparente y botones con contraste AA." },
+      { id: "F-08", sev: "Mayor (3)", title: "Salir cierra sesión sin confirmación", view: "inicio", fix: "Diálogo de confirmación antes de cerrar sesión." },
+      { id: "F-09", sev: "Menor (2)", title: "Campos obligatorios sin asterisco previo", view: "clientes", fix: "Indicador * rojo y leyenda clara antes del envío." },
+      { id: "F-10", sev: "Menor (2)", title: "Fechas como texto plano dd/mm/aaaa", view: "inicio", fix: "Input nativo type='date' con selector accesible." },
+      { id: "F-11", sev: "Menor (2)", title: "Selector Ir a etapa duplicaba las 7 pestañas", view: "servicios", fix: "Stepper numerado único con progreso 1..7." },
+      { id: "F-12", sev: "Menor (2)", title: "Rótulo 'Usuarios' para ver solo Mi cuenta", view: "mi-cuenta", fix: "Renombrado a 'Mi cuenta' con explicación de campos bloqueados." },
+      { id: "F-13", sev: "Mayor (3)", title: "Tabla de 13 columnas sin paginación", view: "vehiculos", fix: "Columnas prioritarias + toggle de columnas técnicas." },
+      { id: "F-14", sev: "Mayor (3)", title: "Recorte de tabla en móvil (390x844)", view: "inicio", fix: "Vista en tarjetas apiladas en pantallas pequeñas." },
+      { id: "F-15", sev: "Menor (2)", title: "Barra gris con '0' suelto en /ia", view: "ia", fix: "Insignia etiquetada '0 cierres sin conclusión'." },
+      { id: "F-16", sev: "Menor (2)", title: "Estado vacío dice 'con esos filtros' sin filtros", view: "ia", fix: "Mensaje preciso para estado vacío sin registros." },
+      { id: "F-17", sev: "Mayor (3)", title: "KPIs apilados y ambiguos en /historial-completo", view: "historial", fix: "4 columnas horizontales con subtítulo aclaratorio." },
+      { id: "F-18", sev: "Menor (2)", title: "Duplicado 'Coupé' / 'Cupé' y carga silenciosa", view: "vehiculos", fix: "Lista limpia sin errores ortográficos." },
+      { id: "F-19", sev: "Estético (1)", title: "Zoom 85 %, header partido y faltas de tilde", view: "inicio", fix: "Escala 100 %, header en 1 fila y ortografía corregida." },
+      { id: "F-20", sev: "Menor (2)", title: "Sin ¿Olvidaste tu contraseña? ni tooltips", view: "login-preview", fix: "Enlace de recuperación y tooltips '?' en términos técnicos." }
+    ];
+
+    const PAYMENTS = [
+      { date: "2026-11-05", order: "OT-2026-030", client: "Jorge Andrade", method: "Efectivo", value: 85.00 },
+      { date: "2026-11-12", order: "OT-2026-034", client: "Carla Núñez", method: "Transferencia", value: 70.50 },
+      { date: "2026-11-21", order: "OT-2026-038", client: "Diego Salazar", method: "Transferencia", value: 50.00 }
+    ];
+
+    const STEPS = ["Recepción", "Diagnóstico", "Costos", "Reparación", "Evidencia", "Calidad", "Entrega"];
+    let currentKpi = "clientes";
+    let currentStep = 0;
+
+    // Navigation
+    const viewTitles = {
+      "inicio": "Inicio",
+      "mi-cuenta": "Mi cuenta",
+      "clientes": "Clientes",
+      "vehiculos": "Vehículos",
+      "servicios": "Órdenes de servicio",
+      "citas": "Agenda",
+      "seguimiento": "Seguimiento de órdenes",
+      "reportes": "Registro de pagos",
+      "ia": "Evaluaciones de IA",
+      "historial": "Historial completo",
+      "login-preview": "Login rediseñado"
+    };
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + viewId);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.toggle("active", n.dataset.view === viewId);
+      });
+      const label = viewTitles[viewId] || "Inicio";
+      document.getElementById("breadcrumbCurrent").textContent = label;
+      document.title = `${label} · IA AutoSolución — Autotrónica Diego Acosta`;
+      closeMobileSidebar();
+    }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.jump));
+    });
+
+    // Mobile sidebar
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("sidebarBackdrop");
+    function closeMobileSidebar() {
+      sidebar.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+    document.getElementById("openMenuBtn").addEventListener("click", () => {
+      sidebar.classList.add("open");
+      backdrop.classList.add("open");
+    });
+    backdrop.addEventListener("click", closeMobileSidebar);
+
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = next === "dark" ? "Modo claro" : "Modo oscuro";
+    }
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("toggleLoginThemeQuick").addEventListener("click", toggleTheme);
+
+    // Dashboard KPI switching & filtering
+    function renderDashboard() {
+      const q = document.getElementById("dashSearch").value.trim().toLowerCase();
+      const status = document.getElementById("dashStatus").value;
+      const head = document.getElementById("dashTableHead");
+      const body = document.getElementById("dashTableBody");
+      const mobile = document.getElementById("dashMobileCards");
+      const dateWrap = document.getElementById("dashDateFromWrap");
+      const statusWrap = document.getElementById("dashStatusWrap");
+      const title = document.getElementById("kpiDetailTitle");
+
+      if (currentKpi === "clientes") {
+        title.textContent = "Clientes registrados";
+        dateWrap.style.display = "none";
+        statusWrap.style.display = "none";
+        const rows = CLIENTS.filter(c => !q || `${c.id} ${c.name} ${c.phone} ${c.address}`.toLowerCase().includes(q));
+        head.innerHTML = "<tr><th>Cédula o RUC</th><th>Cliente</th><th>Celular</th><th>Dirección</th></tr>";
+        body.innerHTML = rows.map(c => `<tr><td>${c.id}</td><td><strong>${c.name}</strong></td><td>${c.phone}</td><td>${c.address}</td></tr>`).join("");
+        mobile.innerHTML = rows.map(c => `<div class="m-card"><div class="m-card-head"><span>${c.name}</span><span>${c.address}</span></div><div class="m-card-row"><span>Cédula/RUC</span><span>${c.id}</span></div><div class="m-card-row"><span>Celular</span><span>${c.phone}</span></div></div>`).join("");
+        document.getElementById("dashCountLabel").textContent = `Mostrando ${rows.length} de 36 clientes registrados`;
+      } else if (currentKpi === "citas") {
+        title.textContent = "Citas para hoy";
+        dateWrap.style.display = "none";
+        statusWrap.style.display = "flex";
+        const rows = APPOINTMENTS.filter(a => (!q || `${a.client} ${a.vehicle}`.toLowerCase().includes(q)) && (!status || a.status === status));
+        head.innerHTML = "<tr><th>Cliente</th><th>Vehículo</th><th>Fecha y hora</th><th>Estado</th></tr>";
+        body.innerHTML = rows.map(a => `<tr><td><strong>${a.client}</strong></td><td>${a.vehicle}</td><td>${a.datetime}</td><td><span class="badge ${a.status === 'En proceso' ? 'badge-info' : 'badge-warning'}">${a.status}</span></td></tr>`).join("");
+        mobile.innerHTML = rows.map(a => `<div class="m-card"><div class="m-card-head"><span>${a.client}</span><span class="badge badge-info">${a.status}</span></div><div class="m-card-row"><span>Vehículo</span><span>${a.vehicle}</span></div><div class="m-card-row"><span>Hora</span><span>${a.datetime}</span></div></div>`).join("");
+        document.getElementById("dashCountLabel").textContent = `Mostrando ${rows.length} de ${APPOINTMENTS.length} citas para hoy`;
+      } else {
+        title.textContent = "Órdenes activas";
+        dateWrap.style.display = "flex";
+        statusWrap.style.display = "flex";
+        const rows = ORDERS.filter(o => (!q || `${o.order} ${o.client} ${o.vehicle}`.toLowerCase().includes(q)) && (!status || o.status === status));
+        head.innerHTML = "<tr><th>Orden</th><th>Cliente</th><th>Vehículo</th><th>Ingreso</th><th>Estado</th></tr>";
+        body.innerHTML = rows.map(o => `<tr><td><strong>${o.order}</strong></td><td>${o.client}</td><td>${o.vehicle}</td><td>${o.datetime}</td><td><span class="badge badge-info">${o.status}</span></td></tr>`).join("");
+        mobile.innerHTML = rows.map(o => `<div class="m-card"><div class="m-card-head"><span>${o.order}</span><span class="badge badge-info">${o.status}</span></div><div class="m-card-row"><span>Cliente</span><span>${o.client}</span></div><div class="m-card-row"><span>Vehículo</span><span>${o.vehicle}</span></div></div>`).join("");
+        document.getElementById("dashCountLabel").textContent = `Mostrando ${rows.length} de ${ORDERS.length} orden activa`;
+      }
+    }
+
+    document.querySelectorAll(".kpi-card[data-kpi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentKpi = btn.dataset.kpi;
+        document.querySelectorAll(".kpi-card[data-kpi]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDashboard();
+      });
+    });
+    document.getElementById("dashSearch").addEventListener("input", renderDashboard);
+    document.getElementById("dashStatus").addEventListener("change", renderDashboard);
+    document.getElementById("dashClearBtn").addEventListener("click", () => {
+      document.getElementById("dashSearch").value = "";
+      document.getElementById("dashStatus").value = "";
+      document.getElementById("dashDateFrom").value = "";
+      renderDashboard();
+    });
+
+    // Clients view
+    function renderClients() {
+      const q = document.getElementById("clientsSearch").value.trim().toLowerCase();
+      const rows = CLIENTS.filter(c => !q || `${c.id} ${c.name}`.toLowerCase().includes(q));
+      document.getElementById("clientsTableBody").innerHTML = rows.map(c => `
+        <tr>
+          <td>${c.id}</td>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.phone}</td>
+          <td>${c.email}</td>
+          <td>${c.address}</td>
+          <td>
+            <div class="row-actions">
+              <button class="btn btn-sm" type="button" onclick="showToast('Editar cliente: ${c.name}')">Editar</button>
+              <button class="btn btn-sm btn-danger-outline" type="button" onclick="confirm('¿Eliminar a ${c.name}?')">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+      document.getElementById("clientsMobileCards").innerHTML = rows.map(c => `
+        <div class="m-card">
+          <div class="m-card-head"><span>${c.name}</span><span>${c.address}</span></div>
+          <div class="m-card-row"><span>Cédula/RUC</span><span>${c.id}</span></div>
+          <div class="m-card-row"><span>Celular</span><span>${c.phone}</span></div>
+        </div>
+      `).join("");
+      document.getElementById("clientsCountLabel").textContent = `Mostrando ${rows.length} de 36 clientes`;
+    }
+    document.getElementById("clientsSearch").addEventListener("input", renderClients);
+    document.getElementById("clientsClearBtn").addEventListener("click", () => {
+      document.getElementById("clientsSearch").value = "";
+      renderClients();
+    });
+
+    // Vehicles view
+    let showTechCols = false;
+    function renderVehicles() {
+      const q = document.getElementById("vehSearch").value.trim().toLowerCase();
+      const t = document.getElementById("vehTypeFilter").value;
+      const rows = VEHICLES.filter(v => (!q || `${v.plate} ${v.owner} ${v.model}`.toLowerCase().includes(q)) && (!t || v.type === t));
+      document.getElementById("vehTableBody").innerHTML = rows.map(v => `
+        <tr>
+          <td><strong>${v.plate}</strong></td>
+          <td>${v.owner}</td>
+          <td>${v.model}</td>
+          <td>${v.year}</td>
+          <td>${v.type}</td>
+          <td class="tech-col" style="display:${showTechCols ? 'table-cell' : 'none'};">${v.engine}</td>
+          <td class="tech-col" style="display:${showTechCols ? 'table-cell' : 'none'};">${v.fuel}</td>
+          <td class="tech-col" style="display:${showTechCols ? 'table-cell' : 'none'};">${v.trans}</td>
+          <td><span class="badge ${v.plan === 'Asegurado' ? 'badge-info' : 'badge-success'}">${v.plan}</span></td>
+          <td>
+            <div class="row-actions">
+              <button class="btn btn-sm" type="button">Editar</button>
+              <button class="btn btn-sm btn-danger-outline" type="button">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+      document.querySelectorAll("th.tech-col").forEach(th => {
+        th.style.display = showTechCols ? "table-cell" : "none";
+      });
+      document.getElementById("vehCountLabel").textContent = `Mostrando ${rows.length} de 38 vehículos`;
+    }
+    document.getElementById("vehSearch").addEventListener("input", renderVehicles);
+    document.getElementById("vehTypeFilter").addEventListener("change", renderVehicles);
+    document.getElementById("toggleTechColsBtn").addEventListener("click", () => {
+      showTechCols = !showTechCols;
+      document.getElementById("toggleTechColsBtn").textContent = showTechCols ? "Ocultar columnas técnicas" : "Ver columnas técnicas";
+      renderVehicles();
+    });
+    document.getElementById("vehClearBtn").addEventListener("click", () => {
+      document.getElementById("vehSearch").value = "";
+      document.getElementById("vehTypeFilter").value = "";
+      renderVehicles();
+    });
+
+    // Services Stepper
+    function renderStepper() {
+      const container = document.getElementById("serviceStepper");
+      container.innerHTML = STEPS.map((s, idx) => `
+        <button type="button" class="step-pill ${idx === currentStep ? 'active' : ''}" data-step="${idx}">
+          <span class="step-num">${idx + 1}</span>
+          <span>${s}</span>
+        </button>
+      `).join("");
+      container.querySelectorAll(".step-pill").forEach(b => {
+        b.addEventListener("click", () => {
+          currentStep = Number(b.dataset.step);
+          renderStepper();
+        });
+      });
+      document.getElementById("stepProgressBadge").textContent = `Etapa ${currentStep + 1} de 7 · ${STEPS[currentStep]}`;
+      document.getElementById("serviceStepHeading").textContent = `${currentStep + 1}. ${STEPS[currentStep]}`;
+      if (document.getElementById("trackTableBody")) renderTracking();
+    }
+    function setServiceOrderActive(active) {
+      document.getElementById("serviceEmptyState").style.display = active ? "none" : "block";
+      document.getElementById("serviceActiveFlow").style.display = active ? "block" : "none";
+      document.getElementById("simEmptyOrderBtn").classList.toggle("selected", !active);
+      document.getElementById("simActiveOrderBtn").classList.toggle("selected", active);
+    }
+    document.getElementById("simEmptyOrderBtn").addEventListener("click", () => setServiceOrderActive(false));
+    document.getElementById("simActiveOrderBtn").addEventListener("click", () => setServiceOrderActive(true));
+    document.getElementById("activateSampleOrderBtn").addEventListener("click", () => setServiceOrderActive(true));
+    document.getElementById("prevStepBtn").addEventListener("click", () => {
+      if (currentStep > 0) { currentStep--; renderStepper(); }
+    });
+    document.getElementById("nextStepBtn").addEventListener("click", () => {
+      if (currentStep < STEPS.length - 1) { currentStep++; renderStepper(); }
+    });
+    document.querySelectorAll(".yn-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.querySelectorAll(".yn-btn").forEach(x => x.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+    });
+
+    // Modals (Add Client & Logout Confirmation)
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.getElementById("openAddClientBtn").addEventListener("click", () => {
+      document.getElementById("clientForm").reset();
+      document.querySelectorAll(".field-error").forEach(e => e.classList.remove("visible"));
+      document.querySelectorAll(".is-error").forEach(e => e.classList.remove("is-error"));
+      openModal("clientModal");
+    });
+    document.getElementById("clientForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idEl = document.getElementById("cliId");
+      const nameEl = document.getElementById("cliName");
+      const idOk = idEl.value.trim().length >= 10;
+      const nameOk = nameEl.value.trim().length >= 2;
+      idEl.classList.toggle("is-error", !idOk);
+      document.getElementById("cliIdErr").classList.toggle("visible", !idOk);
+      nameEl.classList.toggle("is-error", !nameOk);
+      document.getElementById("cliNameErr").classList.toggle("visible", !nameOk);
+      if (idOk && nameOk) {
+        CLIENTS.unshift({
+          id: idEl.value.trim(),
+          name: nameEl.value.trim(),
+          phone: document.getElementById("cliPhone").value.trim() || "—",
+          email: document.getElementById("cliEmail").value.trim() || "—",
+          address: document.getElementById("cliAddress").value.trim() || "—"
+        });
+        renderClients();
+        closeModal("clientModal");
+        showToast("Cliente guardado correctamente");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => openModal("logoutModal"));
+    document.getElementById("confirmLogoutAction").addEventListener("click", () => {
+      closeModal("logoutModal");
+      switchView("login-preview");
+    });
+
+
+    // Toast (reemplaza alert(): feedback no bloqueante, Nielsen #1)
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    // Agenda
+    function renderAppointments() {
+      const q = document.getElementById("apptSearch").value.trim().toLowerCase();
+      const st = document.getElementById("apptStatus").value;
+      const rows = APPOINTMENTS.filter(a => (!q || `${a.client} ${a.vehicle}`.toLowerCase().includes(q)) && (!st || a.status === st));
+      document.getElementById("apptTableBody").innerHTML = rows.length ? rows.map(a => `<tr><td><strong>${a.client}</strong></td><td>${a.vehicle}</td><td>${a.datetime}</td><td><span class="badge ${a.status === 'En proceso' ? 'badge-info' : 'badge-warning'}">${a.status}</span></td><td><div class="row-actions"><button class="btn btn-sm" type="button" data-jump="servicios">Iniciar atención</button></div></td></tr>`).join("") : `<tr><td colspan="5">No hay citas que coincidan con la búsqueda. Usa «Limpiar filtros» para ver todas.</td></tr>`;
+      document.getElementById("apptMobileCards").innerHTML = rows.map(a => `<div class="m-card"><div class="m-card-head"><span>${a.client}</span><span class="badge badge-info">${a.status}</span></div><div class="m-card-row"><span>Vehículo</span><span>${a.vehicle}</span></div><div class="m-card-row"><span>Fecha</span><span>${a.datetime}</span></div></div>`).join("");
+      document.getElementById("apptCountLabel").textContent = `Mostrando ${rows.length} de ${APPOINTMENTS.length} citas`;
+      document.querySelectorAll("#apptTableBody [data-jump]").forEach(b => b.addEventListener("click", () => { switchView("servicios"); setServiceOrderActive(true); }));
+    }
+    ["apptSearch", "apptStatus", "apptDate"].forEach(id => document.getElementById(id).addEventListener("input", renderAppointments));
+    document.getElementById("apptClearBtn").addEventListener("click", () => {
+      ["apptSearch", "apptStatus", "apptDate"].forEach(id => document.getElementById(id).value = "");
+      renderAppointments();
+    });
+    document.getElementById("openAddApptBtn").addEventListener("click", () => {
+      document.getElementById("apptForm").reset();
+      document.querySelectorAll("#apptForm .field-error").forEach(e => e.classList.remove("visible"));
+      const saveBtn = document.getElementById("apptSaveBtn");
+      const loading = document.getElementById("apptLoading");
+      const clientSel = document.getElementById("apptClient");
+      saveBtn.disabled = true; saveBtn.textContent = "Cargando datos…"; loading.style.display = "block";
+      openModal("apptModal");
+      setTimeout(() => {
+        clientSel.innerHTML = '<option value="">Elige un cliente…</option>' + CLIENTS.map(c => `<option value="${c.name}">${c.id} · ${c.name}</option>`).join("");
+        saveBtn.disabled = false; saveBtn.textContent = "Guardar cita"; loading.style.display = "none";
+      }, 600);
+    });
+    document.getElementById("apptClient").addEventListener("change", (e) => {
+      const own = VEHICLES.filter(v => v.owner === e.target.value);
+      document.getElementById("apptVehicle").innerHTML = own.length
+        ? '<option value="">Elige el vehículo…</option>' + own.map(v => `<option>${v.model} (${v.plate})</option>`).join("")
+        : '<option value="">Este cliente no tiene vehículos registrados</option>';
+    });
+    document.getElementById("apptForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const checks = [["apptClient"], ["apptVehicle"], ["apptDay"], ["apptTime"]];
+      let ok = true;
+      checks.forEach(([id]) => {
+        const el = document.getElementById(id); const bad = !el.value;
+        el.classList.toggle("is-error", bad); el.setAttribute("aria-invalid", bad);
+        document.getElementById(id + "Err").classList.toggle("visible", bad);
+        if (bad && ok) { el.focus(); ok = false; }
+      });
+      if (!ok) return;
+      const [y, m, d] = document.getElementById("apptDay").value.split("-");
+      APPOINTMENTS.push({ client: document.getElementById("apptClient").value, vehicle: document.getElementById("apptVehicle").value, datetime: `${d}/${m}/${y} ${document.getElementById("apptTime").value}`, status: "Pendiente" });
+      renderAppointments(); renderDashboard(); closeModal("apptModal");
+      showToast("Cita agendada correctamente");
+    });
+
+    // Seguimiento
+    function renderTracking() {
+      const q = document.getElementById("trackSearch").value.trim().toLowerCase();
+      const ph = document.getElementById("trackPhase").value;
+      const rows = ORDERS.map(o => ({ ...o, phase: STEPS[currentStep] })).filter(o => (!q || `${o.order} ${o.client} ${o.vehicle}`.toLowerCase().includes(q)) && (!ph || o.phase === ph));
+      document.getElementById("trackTableBody").innerHTML = rows.length ? rows.map(o => `<tr><td><strong>${o.order}</strong></td><td>${o.client}</td><td>${o.vehicle}</td><td>${o.phase}</td><td><div class="progress" aria-label="Progreso ${currentStep + 1} de 7"><span style="width:${Math.round((currentStep + 1) / 7 * 100)}%"></span></div><span class="field-help">Etapa ${currentStep + 1} de 7</span></td></tr>`).join("") : `<tr><td colspan="5">No hay órdenes en la fase elegida. Cambia el filtro o usa «Limpiar filtros».</td></tr>`;
+      document.getElementById("trackCountLabel").textContent = `Mostrando ${rows.length} de ${ORDERS.length} orden(es)`;
+    }
+    ["trackSearch", "trackPhase"].forEach(id => document.getElementById(id).addEventListener("input", renderTracking));
+    document.getElementById("trackClearBtn").addEventListener("click", () => { document.getElementById("trackSearch").value = ""; document.getElementById("trackPhase").value = ""; renderTracking(); });
+    document.getElementById("trackRefreshBtn").addEventListener("click", () => { renderTracking(); document.getElementById("trackUpdated").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit" }); showToast("Seguimiento actualizado"); });
+
+    // Pagos
+    function renderPayments() {
+      const from = document.getElementById("payFrom").value, to = document.getElementById("payTo").value, m = document.getElementById("payMethod").value;
+      const rows = PAYMENTS.filter(p => (!from || p.date >= from) && (!to || p.date <= to) && (!m || p.method === m));
+      const money = v => "$" + v.toFixed(2).replace(".", ",");
+      const sum = k => rows.filter(p => !k || p.method === k).reduce((a, p) => a + p.value, 0);
+      document.getElementById("payTableBody").innerHTML = rows.length ? rows.map(p => `<tr><td>${p.date.split("-").reverse().join("/")}</td><td>${p.order}</td><td>${p.client}</td><td>${p.method}</td><td><strong>${money(p.value)}</strong></td></tr>`).join("") : `<tr><td colspan="5">No hay pagos en el periodo elegido.</td></tr>`;
+      document.getElementById("payCash").textContent = money(sum("Efectivo"));
+      document.getElementById("payTransfer").textContent = money(sum("Transferencia"));
+      document.getElementById("payTotal").textContent = money(sum());
+      document.getElementById("payCount").textContent = rows.length;
+    }
+    ["payFrom", "payTo", "payMethod"].forEach(id => document.getElementById(id).addEventListener("input", renderPayments));
+    document.getElementById("payClearBtn").addEventListener("click", () => { document.getElementById("payFrom").value = ""; document.getElementById("payTo").value = ""; document.getElementById("payMethod").value = ""; renderPayments(); });
+
+    // Vehículo: modal con autocompletado del propietario
+    document.getElementById("openAddVehicleBtn").addEventListener("click", () => {
+      document.getElementById("vehicleForm").reset();
+      document.querySelectorAll("#vehicleForm .field-error").forEach(e => e.classList.remove("visible"));
+      document.getElementById("vehOwnerHelp").textContent = "El nombre del cliente se completa al escribir la cédula.";
+      openModal("vehicleModal");
+    });
+    document.getElementById("vehOwner").addEventListener("input", (e) => {
+      const c = CLIENTS.find(x => x.id === e.target.value.trim());
+      document.getElementById("vehOwnerHelp").textContent = c ? `Cliente: ${c.name}` : "El nombre del cliente se completa al escribir la cédula.";
+    });
+    document.getElementById("vehicleForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const plate = document.getElementById("vehPlate");
+      const owner = CLIENTS.find(x => x.id === document.getElementById("vehOwner").value.trim());
+      const tests = {
+        vehPlate: /^[A-Z]{3}-\d{3,4}$/.test(plate.value.trim().toUpperCase()),
+        vehOwner: Boolean(owner),
+        vehBrand: document.getElementById("vehBrand").value.trim().length > 1,
+        vehModel: document.getElementById("vehModel").value.trim().length > 0,
+        vehType: Boolean(document.getElementById("vehType").value)
+      };
+      let first = null;
+      Object.entries(tests).forEach(([id, ok]) => {
+        const el = document.getElementById(id);
+        el.classList.toggle("is-error", !ok); el.setAttribute("aria-invalid", !ok);
+        document.getElementById(id + "Err").classList.toggle("visible", !ok);
+        if (!ok && !first) first = el;
+      });
+      if (first) { first.focus(); return; }
+      VEHICLES.unshift({ plate: plate.value.trim().toUpperCase(), owner: owner.name, model: `${document.getElementById("vehBrand").value} ${document.getElementById("vehModel").value}`, year: document.getElementById("vehYear").value || "—", type: document.getElementById("vehType").value, engine: document.getElementById("vehEngine").value || "—", fuel: document.getElementById("vehFuel").value || "—", trans: document.getElementById("vehTrans").value || "—", plan: document.getElementById("vehUse").value || "Particular" });
+      renderVehicles(); closeModal("vehicleModal"); showToast("Vehículo guardado correctamente");
+    });
+
+    // Cerrar modales con Esc (Nielsen #3)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+    });
+
+    // Audit Drawer
+    const auditDrawer = document.getElementById("auditDrawer");
+    document.getElementById("auditList").innerHTML = FINDINGS.map(f => `
+      <div class="audit-item">
+        <div class="audit-item-head">
+          <span>${f.id} · ${f.title}</span>
+          <span class="badge badge-info">${f.sev}</span>
+        </div>
+        <div class="field-help" style="margin-bottom:6px;">${f.fix}</div>
+        <button class="btn btn-sm" type="button" onclick="switchView('${f.view}'); auditDrawer.classList.remove('open');">Ir a la vista corregida</button>
+      </div>
+    `).join("");
+    document.getElementById("toggleAuditBtn").addEventListener("click", () => auditDrawer.classList.add("open"));
+    document.getElementById("closeAuditBtn").addEventListener("click", () => auditDrawer.classList.remove("open"));
+
+    renderDashboard();
+    renderClients();
+    renderVehicles();
+    renderStepper();
+    renderAppointments();
+    renderTracking();
+    renderPayments();
+  </script>
+</body>
+</html>
