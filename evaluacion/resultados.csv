@@ -1,0 +1,49 @@
+version,participante,tarea,resultado,tiempo_s,tiempo_objetivo_s,errores,seq_1a7,hallazgo_observado,observacion
+v1,P01,T1,Éxito,42,30,1,5,F-20,Buscó «¿Olvidaste tu contraseña?» tras un error de tipeo; no existe (F-20).
+v1,P02,T1,Éxito,38,30,0,6,,Sin problemas en modo claro.
+v1,P03,T1,Con ayuda,95,30,2,3,F-08,Cerró la pestaña sin «Salir» y quedó bloqueado por sesión activa (HTTP 409); el moderador explicó que debía esperar 1 min (la salida no gestionada se relaciona con F-08).
+v1,P01,T2,Éxito,70,45,1,4,"F-06, F-05",No reconoció el icono de borrador como «Limpiar filtros» (F-06); tarjeta «Órdenes activas» suelta (F-05).
+v1,P02,T2,Éxito,58,45,1,5,F-10,Escribió la fecha a mano en «Desde» (dd/mm/aaaa) y se equivocó de formato (F-10).
+v1,P03,T2,Éxito,81,45,2,4,F-02,Dudó con la doble flecha del selector «Estado» (F-02).
+v1,P01,T3,Con ayuda,140,60,2,3,"F-12, F-19",Buscó «Mi cuenta» y no la encontró: el menú dice «Usuarios» (F-12); el zoom inicia en 85 % (F-19).
+v1,P02,T3,Éxito,96,60,1,4,,«Opciones de pantalla» quedó abierto al cambiar de ruta.
+v1,P03,T3,Éxito,110,60,1,4,F-12,No distinguió el campo «Rol» de solo lectura de uno deshabilitado (F-12).
+v1,P01,T4,Éxito,98,75,2,4,F-01,El botón «Agregar» de ancho completo y el buscador gigante empujaron la tabla (F-01).
+v1,P02,T4,Éxito,84,75,1,5,F-09,Supo qué campos eran obligatorios solo después de enviar (F-09).
+v1,P03,T4,Con ayuda,150,75,3,3,"F-09, F-13",Envió vacío dos veces; no había asteriscos (F-09); pidió ayuda para encontrar «Editar»/«Eliminar» apilados (F-13).
+v1,P01,T5,Con ayuda,210,100,3,2,F-04,"Al validar 11 campos, «Guardar» quedó fuera de la pantalla (F-04); el moderador indicó desplazarse."
+v1,P02,T5,Éxito,165,100,2,3,"F-18, F-13",Dudó entre «Coupé» y «Cupé» (F-18); 13 columnas ocultan «Acciones» (F-13).
+v1,P03,T5,Fracaso,240,100,4,1,"F-13, F-04","Abandonó: no encontró «Acciones» en la tabla de 13 columnas y no vio «Guardar» en el formulario (F-13, F-04)."
+v1,P01,T6,Éxito,120,90,1,4,F-10,Escribió la fecha como texto (F-10).
+v1,P02,T6,Éxito,105,90,1,5,F-18,«Guardar» deshabilitado unos segundos sin explicación (F-18).
+v1,P03,T6,Con ayuda,170,90,2,3,F-18,Pensó que el sistema se trabó porque «Guardar» estaba deshabilitado mientras cargaba (F-18).
+v1,P01,T7,Fracaso,200,90,3,1,F-03,Con «Sin orden seleccionada» no supo cómo iniciar; las 7 pestañas estaban activas pero todo deshabilitado (F-03).
+v1,P02,T7,Con ayuda,185,90,2,2,F-11,Usó «Ir a etapa» y las pestañas a la vez (F-11); el moderador indicó que debía partir de una cita.
+v1,P03,T7,Fracaso,220,90,4,1,F-03,Abandonó en el estado vacío sin guía (F-03).
+v1,P01,T8,Éxito,125,90,1,3,F-17,Interpretó «CLIENTES: 0» en historial como un error de datos (F-17).
+v1,P02,T8,Éxito,118,90,1,4,F-15,Preguntó qué era el «0» suelto en la barra gris de /ia (F-15).
+v1,P03,T8,Con ayuda,160,90,2,2,"F-08, F-20",Pulsó «Salir» por error y perdió la pantalla sin confirmación (F-08); no entendió «Modelo Gemini» ni «DTC» (F-20).
+v2,P01,T1,Éxito,30,30,0,6,,Usó el enlace «¿Olvidaste tu contraseña?».
+v2,P02,T1,Éxito,27,30,0,7,,
+v2,P03,T1,Éxito,41,30,0,6,,Leyó el aviso de sesión única antes de ingresar.
+v2,P01,T2,Éxito,40,45,0,6,,Encontró «Limpiar filtros» con texto.
+v2,P02,T2,Éxito,36,45,0,6,,Usó el calendario en «Desde».
+v2,P03,T2,Éxito,49,45,1,5,,Tocó primero la tarjeta equivocada y corrigió.
+v2,P01,T3,Éxito,52,60,0,6,,Encontró «Mi cuenta» en el menú.
+v2,P02,T3,Éxito,47,60,0,6,,
+v2,P03,T3,Éxito,60,60,0,6,,La escala ya estaba al 100 %.
+v2,P01,T4,Éxito,58,75,0,6,,Vio los asteriscos antes de escribir.
+v2,P02,T4,Éxito,51,75,0,7,,
+v2,P03,T4,Éxito,72,75,1,5,,Olvidó la cédula; el error junto al campo lo guió.
+v2,P01,T5,Éxito,92,100,1,5,,Escribió la placa sin guion y el mensaje le indicó el formato.
+v2,P02,T5,Éxito,85,100,0,6,,
+v2,P03,T5,Éxito,118,100,1,5,,Abrió «Datos técnicos» por curiosidad; el pie fijo mantuvo «Guardar» visible.
+v2,P01,T6,Éxito,70,90,0,6,,El calendario y la hora evitaron errores de formato.
+v2,P02,T6,Éxito,66,90,0,6,,Vio el aviso «Cargando clientes y vehículos…».
+v2,P03,T6,Éxito,88,90,1,5,,Eligió primero el vehículo; el aviso le pidió el cliente.
+v2,P01,T7,Éxito,95,90,1,5,,Desde el estado vacío fue a Agenda e inició la atención.
+v2,P02,T7,Éxito,88,90,0,6,,
+v2,P03,T7,Con ayuda,124,90,1,4,,Dudó entre «Cargar orden de ejemplo» e «Ir a Agenda»; preguntó cuál usar.
+v2,P01,T8,Éxito,80,90,0,6,,La nota «De 36 clientes registrados» aclaró el 0.
+v2,P02,T8,Éxito,74,90,0,6,,
+v2,P03,T8,Éxito,96,90,1,5,,Pulsó «Salir» y eligió «Seguir trabajando» en la confirmación.
